@@ -24,6 +24,30 @@
           "value": "该不等式判定有限模费米高斯态的 Rényi 条件互信息在猜想区间内是否恒为非负。"
         }
       },
+      "review": {
+        "boundary_cases": "The model permits empty subsets and pure modes. Order zero uses log support rank with zero contribution from a pure mode, and order one uses the binary von Neumann expression with zero-probability terms vanishing.",
+        "correspondence": {
+          "conclusion": "The four reduced entropies satisfy AB plus BC at least ABC plus B, the nonnegative conditional mutual information of Eq. (6).",
+          "correspondence": "Restriction uses both Majorana coordinates of each mode. Each signed covariance spectral pair gives one mode entropy and the resulting function is applied to the same four subsystems.",
+          "definitions": "Eqs. (20)–(24) give the covariance and spectral normalization. Eqs. (27)–(30) give the fermionic spectral entropy. Eq. (4) supplies the endpoint limits.",
+          "hypotheses": "The target uses a real skew covariance with I−iΓ positive semidefinite, three pairwise disjoint finite mode sets and real 0≤α≤1.",
+          "reviewer": "site-review-2F3ZlMdoNwkKpS6IrkQVh_RUxbmastFS1GRHIxk-qKM",
+          "scope": "The conjecture covers all finite fermionic Gaussian systems. Pure inputs are included, and the range is the stated conjectural closed interval rather than the sampling threshold in Fig. 2.",
+          "source_statement": "The final paragraph of § IV.B on p. 6 conjectures fermionic Gaussian SSA for α∈[0,1]. The last paragraph of § V on p. 7 restates the fermionic range."
+        },
+        "dependencies": "The target imports Mathlib for finite matrices, Hermitian spectra, finite sums and real powers and logarithms. The source interpretation uses the covariance identities and entropy conventions in §§ I and II.B.",
+        "domains": "n is a natural mode count, the covariance is a real matrix indexed by Fin n × Fin 2, each subsystem is a finite set of modes, and α is a real parameter in [0,1].",
+        "evidence": {
+          "audit_sha256": "faec8ff676b8db4f1f57da1a0a94d01bcb6784542bcf3d7c338fa46cf9b0c5d3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "84dd294d91b6a4b134fe575baa666cde92bf75f47f3e7e96c7dcb6f8175a6edf"
+        },
+        "nonvacuity": "The zero covariance is physical for every n. At n=3 one may take three distinct singleton sets and an interior order such as one half.",
+        "preparer": "site-publication-c7aa8073d07f3fc0092289ed26a1613d09c29bec",
+        "reviewer": "site-review-2F3ZlMdoNwkKpS6IrkQVh_RUxbmastFS1GRHIxk-qKM",
+        "source_sha256": "89baa5c920459ea739e5f6fd4664f830b9d362ad6d8d6d094be6c47915831c74",
+        "target_digest": "c13c38871066159fbfe6faa0356fa1786bdac5272627fbefc59edc4f8207b098"
+      },
       "source": {
         "authors": [
           "Giancarlo Camilo",
@@ -36,7 +60,7 @@
         "revision": "c7aa8073d07f3fc0092289ed26a1613d09c29bec",
         "sha256": "89baa5c920459ea739e5f6fd4664f830b9d362ad6d8d6d094be6c47915831c74"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c13c38871066159fbfe6faa0356fa1786bdac5272627fbefc59edc4f8207b098"
     }
   }
