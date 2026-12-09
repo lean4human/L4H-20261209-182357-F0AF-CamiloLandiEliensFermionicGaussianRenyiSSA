@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive semidefiniteness allows singular I−iΓ and pure modes, and there is a well-defined empty matrix at n=0.",
+      "clause": "physical-covariance",
+      "conclusion": "The physicality predicate supplies precisely the covariance hypothesis for the four reduced entropies.",
+      "definitions": "Fin n × Fin 2 gives the two Majorana coordinates of Eq. (20), and hermitianMatrix multiplies the real embedding by i.",
+      "dependencies": "Real skew symmetry makes iΓ Hermitian. Conjugation of I−iΓ also gives I+iΓ positive semidefinite and supplies the opposite spectral bound.",
+      "hypotheses": "The two conjuncts require Γ transpose equal to minus Γ and the Hermitian matrix I−iΓ to be positive semidefinite, as in Eq. (23).",
+      "nonvacuity": "For any n the zero covariance is allowed because its transpose is zero and the physicality matrix is the identity.",
+      "quantifiers": "The target quantifies over every natural n and every real square matrix on the doubled mode index type.",
+      "scope_and_credit": "The physicality convention comes from Camilo, Landi and Eliëns, § II.B, Eqs. (20)–(24), with Eq. (49) applying it to three subsystems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subtype gives the empty matrix, and full-mode selection keeps the full covariance up to the index equivalence.",
+      "clause": "mode-restriction",
+      "conclusion": "The principal submatrix gives the reduced Gaussian covariance used for each entropy term in Eq. (6).",
+      "definitions": "The index subtype tests membership of the mode coordinate only, and both maps in Matrix.submatrix use the same inclusion.",
+      "dependencies": "Principal submatrices preserve real skew symmetry and positive semidefiniteness of the restricted physicality matrix.",
+      "hypotheses": "X consists of modes within Fin n, so the reduction restricts rows and columns to both coordinates of each selected mode.",
+      "nonvacuity": "With n=3, X can select either or both of two named modes, yielding corresponding two-by-two and four-by-four principal matrices.",
+      "quantifiers": "The reduction is defined for every finite mode set X, and the target instantiates it at AB, BC, ABC and B.",
+      "scope_and_credit": "The bipartite Gaussian reduction is described around Eq. (34) and the tripartite block reduction appears around Eq. (49).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated and zero eigenvalues are included in the sum and an empty reduced index type gives the empty sum zero.",
+      "clause": "spectral-sum",
+      "conclusion": "The half-sum of the even mode function equals the sum over modes in Eqs. (27) and (29), with the normalization of Eq. (30).",
+      "definitions": "Each eigenvalue contributes modeEntropy and the factor one half counts one contribution per signed Majorana spectral pair.",
+      "dependencies": "The sign-pair spectrum follows from the real skew canonical form (24), and Mathlib supplies indexed Hermitian eigenvalues.",
+      "hypotheses": "Physical reduced covariances have a Hermitian iΓ_X, so the indexed Hermitian eigenvalue sum supplies the entropy.",
+      "nonvacuity": "The zero covariance for one mode has two zero eigenvalues and the half-sum yields one binary entropy at probability one half.",
+      "quantifiers": "The entropy ranges over every eigenvalue indexed by the finite reduced coordinate type, including repetitions.",
+      "scope_and_credit": "The frozen formula rewrites the authors’ covariance entropy for fermions in § II.B as a finite spectral sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order zero a pure mode contributes zero while a mixed mode contributes log 2. At order one terms with zero probability vanish.",
+      "clause": "binary-entropy",
+      "conclusion": "The branch expression agrees with Eq. (27) on the interior and extends it by the entropy limits of Eq. (4).",
+      "definitions": "The probabilities are (1+t)/2 and (1−t)/2, and for 0<α<1 their α-powers are added before applying log and dividing by 1−α.",
+      "dependencies": "For positive α the power of a zero probability vanishes. At α=1 multiplication by zero gives the continuous zero-log term in the Lean expression.",
+      "hypotheses": "Physicality makes both probabilities nonnegative with sum one, and the target order range makes the final branch an interior order.",
+      "nonvacuity": "At t=0 both probabilities are one half and the mode contributes log 2 throughout the target interval.",
+      "quantifiers": "For each real order in the closed target interval and each spectral value in [−1,1], one branch defines the binary entropy.",
+      "scope_and_credit": "Eq. (32) describes the full-rank value and mentions pure states. Eqs. (4) and (27) fix the support-rank value when only some modes are pure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If A or C is empty, the four-term inequality is equality. If B is empty, the inequality gives ordinary subadditivity.",
+      "clause": "empty-systems-and-pure-modes",
+      "conclusion": "These conventions determine the same finite entropy for pure and partially pure reductions and give zero for the empty system.",
+      "definitions": "An empty subtype gives a zero-term spectral sum. An eigenmode with |t|=1 has probabilities zero and one in modeEntropy.",
+      "dependencies": "The Hermitian sum branch follows from real skew symmetry; the closed spectral bound follows by conjugation and principal restriction.",
+      "hypotheses": "Principal restriction preserves the semidefinite bound in Eq. (23), yielding the closed spectral range and allowing equality.",
+      "nonvacuity": "A one-mode skew block with entries Γ₁₂=−1 and Γ₂₁=1 has eigenvalues ±1 after multiplication by i and is physical.",
+      "quantifiers": "Every mode set is admitted by the index subtype, including the empty set, and the physicality predicate admits pure covariances.",
+      "scope_and_credit": "The closed fermionic spectrum is given in Eq. (24). The move to mixed states in § IV.B is a reduction of the analysis, with pure states covered by the complementary spectra and subadditivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0, empty subsets and α=0 or 1 are within the explicit quantifier ranges.",
+      "clause": "universal-quantifiers",
+      "conclusion": "Every instance must satisfy the same four-term inequality. The quantifiers cover all finite systems rather than a sample of modes or orders.",
+      "definitions": "Natural numbers and finite mode sets encode finite systems, while α is a real parameter with both endpoints included.",
+      "dependencies": "The covariance on A∪B∪C is physical by principal restriction and gives the same further reductions, so ambient extra modes do not enlarge the tripartite statement.",
+      "hypotheses": "The Lean implications require physicality, all three pairwise disjointness conditions and both weak bounds on α.",
+      "nonvacuity": "A zero covariance on three modes with the three singleton sets and α=1/2 satisfies all premises and exercises an interior order.",
+      "quantifiers": "The Lean target explicitly quantifies finite n, every physical Γ, every trio A, B, C with the three disjointness conditions, and every real 0≤α≤1.",
+      "scope_and_credit": "The full fermionic validity range is conjectured in § IV.B and restated in § V. Fig. 2 and the larger-mode search supply numerical evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four-term expression is well-defined at both order endpoints and when any of the three parties is empty.",
+      "clause": "four-term-inequality",
+      "conclusion": "AB plus BC is greater than or equal to ABC plus B, equivalently the Rényi conditional mutual information of Eq. (6) is nonnegative.",
+      "definitions": "S is the entropy of the whole-mode reduction, with A∪B, B∪C, A∪B∪C and B playing the roles in Eq. (6).",
+      "dependencies": "This is a source correspondence check using the frozen Mathlib covariance and spectral definitions. A proof of the universally quantified inequality is a separate mathematical obligation.",
+      "hypotheses": "The displayed conclusion is under the physicality, disjointness and inclusive order premises of wishpool_target_prop.",
+      "nonvacuity": "The block-diagonal zero covariance yields equality at every order because its entropy is proportional to mode count.",
+      "quantifiers": "For each admissible Γ, trio of mode sets and α, the same local function S is applied to the four subsystem sets.",
+      "scope_and_credit": "Camilo, Landi and Eliëns give the fermionic conjecture in § IV.B. Order one uses Lieb–Ruskai and order zero follows from principal-rank submodularity, leaving the interior in the fixed evidence without a complete solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "84dd294d91b6a4b134fe575baa666cde92bf75f47f3e7e96c7dcb6f8175a6edf",
+  "repository": "lean4human/L4H-20261209-182357-F0AF-CamiloLandiEliensFermionicGaussianRenyiSSA",
+  "reviewer_operation": "site-review-2F3ZlMdoNwkKpS6IrkQVh_RUxbmastFS1GRHIxk-qKM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven exact README and Target.lean anchors account for the covariance premise, whole-mode principal restriction, signed spectral sum, binary entropy and both limits, pure and empty systems, universal quantifiers and the four-term order. In arXiv v2, Eq. (23) gives physicality, Eqs. (24) and (27)–(30) give the spectral normalization, and Eq. (6) fixes the inequality direction. Eqs. (4) and (27) yield the support-rank convention even for mixed states with pure modes. Restricting any ambient covariance to the union of the three parties preserves physicality, so extra ambient modes preserve the scope of the tripartite claim. The two translations agree on these conditions and reproduce the closed interval conjectured in § IV.B and § V. The adjacent conjecture about violations above order one has its own scope.",
+  "source_digest": "89baa5c920459ea739e5f6fd4664f830b9d362ad6d8d6d094be6c47915831c74",
+  "target_id": "proposition"
+}
