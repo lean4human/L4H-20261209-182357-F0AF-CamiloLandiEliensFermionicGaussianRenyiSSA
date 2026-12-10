@@ -33,11 +33,11 @@
         "locator": "§ IV.B, p. 6, final paragraph after Eq. (49), beginning “One again has to resort to numerics”, and § V, p. 7, final paragraph. The inequality is defined in Eq. (6), p. 2.",
         "path": "README.md",
         "prior_credit": "Camilo, Landi and Eliëns formulate the closed-interval conjecture in § IV.B and § V and report numerical evidence. At order one Eq. (4) gives von Neumann entropy, whose strong subadditivity is due to Lieb and Ruskai [36]. At order zero the support-rank convention follows from Eq. (4) as the limit of the mode formula (27). In covariance form, the zero-order inequality follows from principal-rank submodularity for the positive semidefinite matrix in (23).",
-        "revision": "c7aa8073d07f3fc0092289ed26a1613d09c29bec",
-        "sha256": "89baa5c920459ea739e5f6fd4664f830b9d362ad6d8d6d094be6c47915831c74"
+        "revision": "d956552be65af1314d824e53184dc2c219b6797e",
+        "sha256": "1cc9a59a3323efbb2087d6fc96581c242f546f046101ec861a9de7a2f6f80b0f"
       },
       "state": "preparing",
-      "target_digest": "c13c38871066159fbfe6faa0356fa1786bdac5272627fbefc59edc4f8207b098"
+      "target_digest": "e7b5551de085797942e471f7dc749ac62e86aa2c9e351e0987b5615cf110ac5e"
     }
   }
 }
