@@ -6,6 +6,7 @@ def FermionicGaussianRenyi.hermitianMatrix {ι : Type*} (Γ : Matrix ι ι ℝ) 
     Matrix ι ι ℂ :=
   Complex.I • Γ.map Complex.ofReal
 
+open scoped ComplexOrder in
 /-- The real skew covariance and its positive semidefinite physicality matrix. -/
 def FermionicGaussianRenyi.physicalCovariance {n : ℕ}
     (Γ : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ) : Prop :=
