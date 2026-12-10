@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For \\(n\\ge0\\) modes, \\(\\Gamma\\) is a real \\(2n\\times 2n\\) matrix with \\(\\Gamma^{\\mathsf T}=-\\Gamma\\) and \\(I-i\\Gamma\\succeq0\\), where \\(I\\) is the identity and the order is the Hermitian positive semidefinite order. Thus \\(i\\Gamma\\) and its principal submatrices are Hermitian with spectrum in \\([-1,1]\\).",
+      "id": "physical-covariance",
+      "lean_fragment": "open scoped ComplexOrder in\n/-- The real skew covariance and its positive semidefinite physicality matrix. -/\ndef FermionicGaussianRenyi.physicalCovariance {n : ℕ}\n    (Γ : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ) : Prop :=\n  Γ.transpose = -Γ ∧\n    ((1 : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℂ) -\n      FermionicGaussianRenyi.hermitianMatrix Γ).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a physical fermionic Gaussian covariance \\(\\Gamma\\) and a set of modes \\(X\\), let \\(\\Gamma_X\\) be the principal submatrix retaining both Majorana coordinates of each mode in \\(X\\). Define",
+      "id": "mode-reductions",
+      "lean_fragment": "/-- The principal submatrix retains both Majorana coordinates of each selected mode. -/\ndef FermionicGaussianRenyi.reducedCovariance {n : ℕ}\n    (Γ : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ) (X : Finset (Fin n)) :\n    Matrix {p : Fin n × Fin 2 // p.1 ∈ X} {p : Fin n × Fin 2 // p.1 ∈ X} ℝ :=\n  Γ.submatrix\n    (fun p : {j : Fin n × Fin 2 // j.1 ∈ X} => p.val)\n    (fun p : {j : Fin n × Fin 2 // j.1 ∈ X} => p.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_t=\\frac{1+t}{2},\\qquad q_t=\\frac{1-t}{2},\\qquad\nS_\\alpha(\\Gamma_X)=\\frac12\\sum_{t\\in\\operatorname{spec}(i\\Gamma_X)} h_\\alpha(t).",
+      "id": "spectral-sum",
+      "lean_fragment": "noncomputable def FermionicGaussianRenyi.entropy {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (α : ℝ) (Γ : Matrix ι ι ℝ) : ℝ := by\n  classical\n  exact\n    if h : (FermionicGaussianRenyi.hermitianMatrix Γ).IsHermitian then\n      (1 / 2 : ℝ) * ∑ j, FermionicGaussianRenyi.modeEntropy α (h.eigenvalues j)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\dfrac{\\log(p_t^\\alpha+q_t^\\alpha)}{1-\\alpha} & 0<\\alpha<1.",
+      "id": "interior-order",
+      "lean_fragment": "    else\n      Real.log (p ^ α + q ^ α) / (1 - α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\log 2 & \\alpha=0,\\ |t|<1,\\\\\n0 & \\alpha=0,\\ |t|=1,\\\\",
+      "id": "zero-order",
+      "lean_fragment": "    if α = 0 then\n      if |t| < 1 then Real.log 2 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-(p_t\\log p_t+q_t\\log q_t) & \\alpha=1,\\\\",
+      "id": "one-order",
+      "lean_fragment": "    else if α = 1 then\n      -(p * Real.log p + q * Real.log q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count eigenvalues with multiplicity and set \\(S_\\alpha(\\Gamma_\\varnothing)=0\\).",
+      "id": "empty-system",
+      "lean_fragment": "    if h : (FermionicGaussianRenyi.hermitianMatrix Γ).IsHermitian then\n      (1 / 2 : ℝ) * ∑ j, FermionicGaussianRenyi.modeEntropy α (h.eigenvalues j)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following inequality hold for every finite number \\(n\\) of modes, every physical covariance \\(\\Gamma\\), every three pairwise disjoint sets of modes \\(A,B,C\\), and every real \\(0\\le\\alpha\\le1\\)?",
+      "id": "domain-and-order",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (Γ : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ),\n    FermionicGaussianRenyi.physicalCovariance Γ →\n      ∀ A B C : Finset (Fin n),\n        Disjoint A B → Disjoint A C → Disjoint B C →\n          ∀ α : ℝ, 0 ≤ α → α ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_\\alpha(\\Gamma_{A\\cup B})+S_\\alpha(\\Gamma_{B\\cup C})\n\\ge S_\\alpha(\\Gamma_{A\\cup B\\cup C})+S_\\alpha(\\Gamma_B).",
+      "id": "ssa-direction",
+      "lean_fragment": "            let S := fun X : Finset (Fin n) =>\n              FermionicGaussianRenyi.entropy α (FermionicGaussianRenyi.reducedCovariance Γ X)\n            S (A ∪ B) + S (B ∪ C) ≥ S (A ∪ B ∪ C) + S B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d956552be65af1314d824e53184dc2c219b6797e",
+  "reading": {
+    "en": {
+      "contribution": "The target puts the closed-order conjecture in covariance form with explicit order-zero and order-one values, whole-mode reductions and four entropy terms.",
+      "credit": "Giancarlo Camilo, Gabriel T. Landi and Sebas Eliëns state the conjecture in arXiv:1810.07070v2, §§ IV.B and V. Elliott H. Lieb and Mary Beth Ruskai proved von Neumann strong subadditivity, which covers order one. The order-zero covariance inequality follows from principal-rank submodularity.",
+      "motivation": "The question asks when Rényi conditional mutual information is nonnegative for tripartitions of finite fermionic Gaussian states.",
+      "statement": "For a physical fermionic Gaussian covariance \\(\\Gamma\\) and a set of modes \\(X\\), let \\(\\Gamma_X\\) be the principal submatrix retaining both Majorana coordinates of each mode in \\(X\\). Define\n\\[\np_t=\\frac{1+t}{2},\\qquad q_t=\\frac{1-t}{2},\\qquad\nS_\\alpha(\\Gamma_X)=\\frac12\\sum_{t\\in\\operatorname{spec}(i\\Gamma_X)} h_\\alpha(t).\n\\]\nUse the following binary entropy for \\(t\\in[-1,1]\\), with \\(0\\log 0=0\\).\n\\[\nh_\\alpha(t)=\n\\begin{cases}\n\\log 2 & \\alpha=0,\\ |t|<1,\\\\\n0 & \\alpha=0,\\ |t|=1,\\\\\n-(p_t\\log p_t+q_t\\log q_t) & \\alpha=1,\\\\\n\\dfrac{\\log(p_t^\\alpha+q_t^\\alpha)}{1-\\alpha} & 0<\\alpha<1.\n\\end{cases}\n\\]\nCount eigenvalues with multiplicity and set \\(S_\\alpha(\\Gamma_\\varnothing)=0\\). Does the following inequality hold for every finite number \\(n\\) of modes, every physical covariance \\(\\Gamma\\), every three pairwise disjoint sets of modes \\(A,B,C\\), and every real \\(0\\le\\alpha\\le1\\)?\n\\[\nS_\\alpha(\\Gamma_{A\\cup B})+S_\\alpha(\\Gamma_{B\\cup C})\n\\ge S_\\alpha(\\Gamma_{A\\cup B\\cup C})+S_\\alpha(\\Gamma_B).\n\\]",
+      "title": "Strong subadditivity of fermionic Gaussian Rényi entropy for 0 ≤ α ≤ 1"
+    },
+    "zh": {
+      "contribution": "冻结目标用实反对称协方差的主子矩阵表述四项不等式，明确给出零阶与一阶的端点定义，每次约化保留所选模的两个 Majorana 坐标。",
+      "credit": "Giancarlo Camilo、Gabriel T. Landi 与 Sebas Eliëns 在 arXiv:1810.07070v2 第 IV.B 节与第 V 节提出闭区间猜想。Elliott H. Lieb 与 Mary Beth Ruskai 的 von Neumann 熵强次可加性定理覆盖一阶。零阶协方差形式由半正定矩阵主子矩阵秩的次模性推出。",
+      "motivation": "本题询问有限模费米高斯态的 Rényi 条件互信息，在所猜想的阶数范围内是否对任意三方分割恒为非负。",
+      "statement": "设 \\(\\Gamma\\) 为物理的费米高斯态协方差矩阵。对模集合 \\(X\\)，以 \\(\\Gamma_X\\) 表示保留 \\(X\\) 中每个模的两个 Majorana 坐标所得的主子矩阵。定义\n\\[\np_t=\\frac{1+t}{2},\\qquad q_t=\\frac{1-t}{2},\\qquad\nS_\\alpha(\\Gamma_X)=\\frac12\\sum_{t\\in\\operatorname{spec}(i\\Gamma_X)} h_\\alpha(t).\n\\]\n对 \\(t\\in[-1,1]\\)，二元熵取下式，并约定 \\(0\\log 0=0\\)。\n\\[\nh_\\alpha(t)=\n\\begin{cases}\n\\log 2 & \\alpha=0,\\ |t|<1,\\\\\n0 & \\alpha=0,\\ |t|=1,\\\\\n-(p_t\\log p_t+q_t\\log q_t) & \\alpha=1,\\\\\n\\dfrac{\\log(p_t^\\alpha+q_t^\\alpha)}{1-\\alpha} & 0<\\alpha<1.\n\\end{cases}\n\\]\n特征值按重数计入，并取 \\(S_\\alpha(\\Gamma_\\varnothing)=0\\)。是否对任意有限模数 \\(n\\)、任意物理协方差矩阵 \\(\\Gamma\\)、任意三个两两不交的模集合 \\(A,B,C\\)，以及任意实数 \\(0\\le\\alpha\\le1\\)，下式均成立？\n\\[\nS_\\alpha(\\Gamma_{A\\cup B})+S_\\alpha(\\Gamma_{B\\cup C})\n\\ge S_\\alpha(\\Gamma_{A\\cup B\\cup C})+S_\\alpha(\\Gamma_B).\n\\]",
+      "title": "费米高斯态 Rényi 熵在 0 ≤ α ≤ 1 时的强次可加性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-182357-F0AF-CamiloLandiEliensFermionicGaussianRenyiSSA",
+  "review_scope": {
+    "boundary_cases": "The inequalities on α include zero and one. The code covers |t| = 1, zero-mode systems, empty subsystems and singular Gaussian states.",
+    "correspondence": {
+      "conclusion": "The comparison requires the sum at A∪B and B∪C to be at least the sum at A∪B∪C and B, equivalently Eq. (6) is nonnegative.",
+      "correspondence": "The subtype keeps both coordinates per selected mode, the full Hermitian spectrum sum divides by two, and the branch values are the binary support-rank, von Neumann or interior Rényi values at the given order.",
+      "definitions": "Eqs. (20)–(24) fix the Majorana covariance and Eq. (49) fixes its reductions. Eqs. (27)–(30) give the entropy in paired-spectrum form and Eq. (4) gives the endpoint limits.",
+      "hypotheses": "Physical covariance means real skew symmetry and I−iΓ positive semidefinite. The finite mode sets A, B and C are pairwise disjoint and the real order is in the closed interval [0,1].",
+      "reviewer": "site-review-3XUylHlyxCP3cddkxPrRH_l7ldFWdNFHPYAwJj_PidE",
+      "scope": "The question concerns the universal finite fermionic covariance inequality. The bosonic validity range and out-of-interval threshold are distinct questions at their own paper locations.",
+      "source_statement": "The closing paragraph of § IV.B on p. 6 explicitly conjectures fermionic Gaussian SSA for α in [0,1]. Section V on p. 7 repeats that interval and Eq. (6) on p. 2 specifies the four terms."
+    },
+    "dependencies": "The frozen Target imports Mathlib for complex matrices, Hermitian eigenvalues, real logarithms and real powers. The ComplexOrder scope supplies the order for the physicality test.",
+    "domains": "The Lean parameters have domain n : ℕ, real matrices on Fin n × Fin 2, Finset (Fin n) mode sets, and α : ℝ. The skew and physicality conditions give spectrum in [−1,1] after reduction.",
+    "nonvacuity": "For Γ = 0 on three modes, the physicality matrix is the identity and three distinct singleton mode sets meet all disjointness hypotheses for every α in the interval.",
+    "preparer": "site-publication-d956552be65af1314d824e53184dc2c219b6797e",
+    "reviewer": "site-review-3XUylHlyxCP3cddkxPrRH_l7ldFWdNFHPYAwJj_PidE",
+    "source_sha256": "1cc9a59a3323efbb2087d6fc96581c242f546f046101ec861a9de7a2f6f80b0f",
+    "target_digest": "e7b5551de085797942e471f7dc749ac62e86aa2c9e351e0987b5615cf110ac5e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giancarlo Camilo",
+      "Gabriel T. Landi",
+      "Sebas Eliëns"
+    ],
+    "locator": "§ IV.B, p. 6, final paragraph after Eq. (49), beginning “One again has to resort to numerics”, and § V, p. 7, final paragraph. The inequality is defined in Eq. (6), p. 2.",
+    "path": "README.md",
+    "prior_credit": "Camilo, Landi and Eliëns formulate the closed-interval conjecture in § IV.B and § V and report numerical evidence. At order one Eq. (4) gives von Neumann entropy, whose strong subadditivity is due to Lieb and Ruskai [36]. At order zero the support-rank convention follows from Eq. (4) as the limit of the mode formula (27). In covariance form, the zero-order inequality follows from principal-rank submodularity for the positive semidefinite matrix in (23).",
+    "revision": "d956552be65af1314d824e53184dc2c219b6797e",
+    "sha256": "1cc9a59a3323efbb2087d6fc96581c242f546f046101ec861a9de7a2f6f80b0f"
+  },
+  "source_digest": "1cc9a59a3323efbb2087d6fc96581c242f546f046101ec861a9de7a2f6f80b0f",
+  "sources": {
+    "README.md": {
+      "sha256": "1cc9a59a3323efbb2087d6fc96581c242f546f046101ec861a9de7a2f6f80b0f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef FermionicGaussianRenyi.hermitianMatrix {ι : Type*} (Γ : Matrix ι ι ℝ) :\n    Matrix ι ι ℂ :=\n  Complex.I • Γ.map Complex.ofReal\n\nopen scoped ComplexOrder in\n/-- The real skew covariance and its positive semidefinite physicality matrix. -/\ndef FermionicGaussianRenyi.physicalCovariance {n : ℕ}\n    (Γ : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ) : Prop :=\n  Γ.transpose = -Γ ∧\n    ((1 : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℂ) -\n      FermionicGaussianRenyi.hermitianMatrix Γ).PosSemidef\n\n/-- The principal submatrix retains both Majorana coordinates of each selected mode. -/\ndef FermionicGaussianRenyi.reducedCovariance {n : ℕ}\n    (Γ : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ) (X : Finset (Fin n)) :\n    Matrix {p : Fin n × Fin 2 // p.1 ∈ X} {p : Fin n × Fin 2 // p.1 ∈ X} ℝ :=\n  Γ.submatrix\n    (fun p : {j : Fin n × Fin 2 // j.1 ∈ X} => p.val)\n    (fun p : {j : Fin n × Fin 2 // j.1 ∈ X} => p.val)\n\n/-- The binary Rényi entropy with its rank and von Neumann values at zero and one. -/\nnoncomputable def FermionicGaussianRenyi.modeEntropy (α t : ℝ) : ℝ := by\n  classical\n  let p := (1 + t) / 2\n  let q := (1 - t) / 2\n  exact\n    if α = 0 then\n      if |t| < 1 then Real.log 2 else 0\n    else if α = 1 then\n      -(p * Real.log p + q * Real.log q)\n    else\n      Real.log (p ^ α + q ^ α) / (1 - α)\n\n/-- Each pair of signed covariance eigenvalues contributes one mode entropy. -/\nnoncomputable def FermionicGaussianRenyi.entropy {ι : Type*}\n    [Fintype ι] [DecidableEq ι] (α : ℝ) (Γ : Matrix ι ι ℝ) : ℝ := by\n  classical\n  exact\n    if h : (FermionicGaussianRenyi.hermitianMatrix Γ).IsHermitian then\n      (1 / 2 : ℝ) * ∑ j, FermionicGaussianRenyi.modeEntropy α (h.eigenvalues j)\n    else 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (Γ : Matrix (Fin n × Fin 2) (Fin n × Fin 2) ℝ),\n    FermionicGaussianRenyi.physicalCovariance Γ →\n      ∀ A B C : Finset (Fin n),\n        Disjoint A B → Disjoint A C → Disjoint B C →\n          ∀ α : ℝ, 0 ≤ α → α ≤ 1 →\n            let S := fun X : Finset (Fin n) =>\n              FermionicGaussianRenyi.entropy α (FermionicGaussianRenyi.reducedCovariance Γ X)\n            S (A ∪ B) + S (B ∪ C) ≥ S (A ∪ B ∪ C) + S B\n",
+    "state": "preparing",
+    "target_digest": "e7b5551de085797942e471f7dc749ac62e86aa2c9e351e0987b5615cf110ac5e"
+  },
+  "target_id": "proposition"
+}
