@@ -24,6 +24,30 @@
           "value": "该不等式判定有限模费米高斯态的 Rényi 条件互信息在猜想区间内是否恒为非负。"
         }
       },
+      "review": {
+        "boundary_cases": "The inequalities on α include zero and one. The code covers |t| = 1, zero-mode systems, empty subsystems and singular Gaussian states.",
+        "correspondence": {
+          "conclusion": "The comparison requires the sum at A∪B and B∪C to be at least the sum at A∪B∪C and B, equivalently Eq. (6) is nonnegative.",
+          "correspondence": "The subtype keeps both coordinates per selected mode, the full Hermitian spectrum sum divides by two, and the branch values are the binary support-rank, von Neumann or interior Rényi values at the given order.",
+          "definitions": "Eqs. (20)–(24) fix the Majorana covariance and Eq. (49) fixes its reductions. Eqs. (27)–(30) give the entropy in paired-spectrum form and Eq. (4) gives the endpoint limits.",
+          "hypotheses": "Physical covariance means real skew symmetry and I−iΓ positive semidefinite. The finite mode sets A, B and C are pairwise disjoint and the real order is in the closed interval [0,1].",
+          "reviewer": "site-review-3XUylHlyxCP3cddkxPrRH_l7ldFWdNFHPYAwJj_PidE",
+          "scope": "The question concerns the universal finite fermionic covariance inequality. The bosonic validity range and out-of-interval threshold are distinct questions at their own paper locations.",
+          "source_statement": "The closing paragraph of § IV.B on p. 6 explicitly conjectures fermionic Gaussian SSA for α in [0,1]. Section V on p. 7 repeats that interval and Eq. (6) on p. 2 specifies the four terms."
+        },
+        "dependencies": "The frozen Target imports Mathlib for complex matrices, Hermitian eigenvalues, real logarithms and real powers. The ComplexOrder scope supplies the order for the physicality test.",
+        "domains": "The Lean parameters have domain n : ℕ, real matrices on Fin n × Fin 2, Finset (Fin n) mode sets, and α : ℝ. The skew and physicality conditions give spectrum in [−1,1] after reduction.",
+        "evidence": {
+          "audit_sha256": "5d49c54e39d55ec00c196a730e9f7df865523d4282c03a5e2f381e60bf77e202",
+          "owner_pull_request": 2,
+          "proposal_sha256": "ca19ba2d63fd4e03b4b979b01f8606eb3395b8407e821399ce6d098da2418992"
+        },
+        "nonvacuity": "For Γ = 0 on three modes, the physicality matrix is the identity and three distinct singleton mode sets meet all disjointness hypotheses for every α in the interval.",
+        "preparer": "site-publication-d956552be65af1314d824e53184dc2c219b6797e",
+        "reviewer": "site-review-3XUylHlyxCP3cddkxPrRH_l7ldFWdNFHPYAwJj_PidE",
+        "source_sha256": "1cc9a59a3323efbb2087d6fc96581c242f546f046101ec861a9de7a2f6f80b0f",
+        "target_digest": "e7b5551de085797942e471f7dc749ac62e86aa2c9e351e0987b5615cf110ac5e"
+      },
       "source": {
         "authors": [
           "Giancarlo Camilo",
@@ -36,7 +60,7 @@
         "revision": "d956552be65af1314d824e53184dc2c219b6797e",
         "sha256": "1cc9a59a3323efbb2087d6fc96581c242f546f046101ec861a9de7a2f6f80b0f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e7b5551de085797942e471f7dc749ac62e86aa2c9e351e0987b5615cf110ac5e"
     }
   }

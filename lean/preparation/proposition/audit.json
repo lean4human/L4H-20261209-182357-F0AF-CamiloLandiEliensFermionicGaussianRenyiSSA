@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both zero eigenvalues of I − iΓ and the zero-dimensional covariance are admitted. Pure modes can have signed eigenvalue of absolute value one.",
+      "clause": "physical-covariance",
+      "conclusion": "Real skew symmetry makes iΓ Hermitian. The positive semidefinite bound and its complex conjugate give both spectral bounds in the frozen assumptions.",
+      "definitions": "The complex matrix built in lines 5–7 is i times the entrywise real embedding of Γ. The identity in the physicality predicate is square on the same index type.",
+      "dependencies": "The predicate uses Mathlib Matrix.PosSemidef with ComplexOrder scoped to this definition. The skew condition and Hermitian spectral argument persist under principal restriction.",
+      "hypotheses": "Physicality is exactly Γᵀ = −Γ together with Hermitian positive semidefiniteness of I − iΓ. This is the order in Eq. (23) moved to one side.",
+      "nonvacuity": "For any n the zero covariance is skew and its physicality matrix is the identity. At n = 1 a skew block with entries of absolute value one also meets the bound.",
+      "quantifiers": "For every natural mode count n the target ranges over all real matrices indexed by Fin n × Fin 2 on both axes.",
+      "scope_and_credit": "The Majorana dimension and covariance condition are drawn from Camilo, Landi and Eliëns, § II.B, Eqs. (20)–(24). The complex-order scope supplies the Lean order instance for that same physicality test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty X gives an empty index type. A full X keeps both coordinates of every mode, including any pure modes.",
+      "clause": "mode-reductions",
+      "conclusion": "The entropy arguments are covariances of the same state reduced to the displayed full-mode sets. Restricting first to A ∪ B ∪ C gives the paper’s tripartite formulation.",
+      "definitions": "The subtype condition p.1 ∈ X selects the first coordinate and retains both elements of Fin 2. The same inclusion on rows and columns produces a principal submatrix.",
+      "dependencies": "This definition uses Matrix.submatrix with the subtype inclusion on both axes. Physicality restricts because the identity and iΓ restrict by that same inclusion.",
+      "hypotheses": "The ambient covariance is physical and real skew. Restricting the skew equality and the positive semidefinite physicality matrix preserves those properties.",
+      "nonvacuity": "With three modes the three distinct singleton sets are valid disjoint inputs. With more modes some ambient coordinates may belong to none of the three sets.",
+      "quantifiers": "The reduction is defined for each finite set X of modes of the same ambient covariance and is applied at AB, BC, ABC and B in the target.",
+      "scope_and_credit": "The physical interpretation comes from the two Majorana coordinates per mode in Eq. (20) and the subsystem blocks and reductions around Eq. (49).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues, paired zero eigenvalues and eigenvalues ±1 all retain their multiplicities. The empty spectrum contributes zero.",
+      "clause": "spectral-sum",
+      "conclusion": "The factor one half converts the entire signed spectrum sum into one entropy contribution per Majorana pair, matching the paired-spectrum convention of Eqs. (27)–(30).",
+      "definitions": "The two probabilities for each t are (1+t)/2 and (1−t)/2. Reversing the sign of t interchanges them and leaves the binary entropy unchanged.",
+      "dependencies": "Mathlib supplies IsHermitian.eigenvalues indexed by the matrix coordinates. The finite sum uses the reduced index type and applies modeEntropy at each eigenvalue.",
+      "hypotheses": "Physical skew inputs stay skew after reduction and therefore take the Hermitian branch. Physicality puts the arguments t of the binary entropy inside [−1,1].",
+      "nonvacuity": "For a single zero-covariance mode the spectrum has two zeros and summing with the factor one half gives the entropy of one maximally mixed mode.",
+      "quantifiers": "Each restricted covariance has a finite signed Hermitian spectrum. The entropy sums over all of its eigenvalue indices, with multiplicity.",
+      "scope_and_credit": "The signed-pair and determinant correspondence is from Eqs. (24), (27)–(30) of the cited paper. The frozen problem uses the covariance form of Gaussian-state entropy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When |t| = 1 one probability is zero and the other is one, so the interior formula gives zero. Orders zero and one follow their explicit branches.",
+      "clause": "interior-order",
+      "conclusion": "The sign and order of the binary Rényi formula agree with the fermionic expression in Eqs. (27)–(29). Its value is used in each of the four terms.",
+      "definitions": "Lines 28–29 form p and q from t. The expression takes the logarithm of p to the real power α plus q to the same power, and divides by 1−α.",
+      "dependencies": "Lean uses real powers and Real.log with the probabilities computed algebraically in modeEntropy. The signed-spectrum factor is applied only at the outer sum.",
+      "hypotheses": "The physical spectrum gives p and q in [0,1] with p+q = 1. Since α > 0 the logarithm has positive input, and since α < 1 the denominator is positive.",
+      "nonvacuity": "The physical zero covariance has t = 0, so p and q both equal one half and the interior formula evaluates to log 2 per mode.",
+      "quantifiers": "The interior branch applies to every real 0 < α < 1 and every spectral t in [−1,1]. Lines 31 and 33 handle the two excluded orders separately.",
+      "scope_and_credit": "The defining fermionic equations are (27)–(30). The interval and four-term question come from § IV.B and § V of the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At |t| = 1 the entropy is zero for that pair. At t = 0 both probabilities contribute to the support. For the empty subsystem the outer sum is zero.",
+      "clause": "zero-order",
+      "conclusion": "With the half-sum convention the branch gives the logarithm of support rank for each reduced Gaussian state, including mixed states with pure modes.",
+      "definitions": "The limit from positive orders counts supported probabilities. Both probabilities are positive for |t| < 1 and exactly one is positive for |t| = 1, yielding log 2 and zero respectively.",
+      "dependencies": "Taking the right limit in Eqs. (4) and (27) gives this branch. In covariance form rank of the restricted I−iΓ minus the number of selected modes counts the nonpure pairs.",
+      "hypotheses": "The |t| ≤ 1 bound from physicality ensures that the second branch covers the spectral endpoints on the target domain.",
+      "nonvacuity": "A product of one pure mode and one maximally mixed mode is physical, mixed and singular in its density-operator form. Its zero-order entropy is log 2.",
+      "quantifiers": "At α = 0 the branch is applied to every eigenvalue of every reduced covariance for all physical covariances and allowed mode sets.",
+      "scope_and_credit": "Eq. (32) gives the full-rank value and mentions the pure case. The modewise limit also covers partially pure covariances. The rank-submodularity observation explains the endpoint separately from the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two pure endpoints |t| = 1 each contribute zero in this branch. The empty subsystem is covered by the finite sum.",
+      "clause": "one-order",
+      "conclusion": "The spectral sum becomes the von Neumann entropy of each reduced fermionic Gaussian state, giving the standard SSA expression at order one.",
+      "definitions": "The expression −(p log p + q log q) is the one-mode von Neumann entropy with continuous convention 0 log 0 = 0.",
+      "dependencies": "The order-one limit in Eq. (4) and the factorized fermionic spectrum in Eqs. (25)–(29) identify this entropy with the order-one density-operator entropy.",
+      "hypotheses": "The covariance is physical so its p and q are probabilities. Multiplication by zero gives the required endpoint convention in Lean.",
+      "nonvacuity": "A maximally mixed mode contributes log 2 and a pure mode contributes zero, both for physical covariances allowed by the target.",
+      "quantifiers": "The order-one branch is evaluated at every signed covariance eigenvalue whenever the universally quantified order is exactly one.",
+      "scope_and_credit": "The paper recalls the order-one inequality in Eq. (2). Its general proof is credited to Lieb and Ruskai, cited as reference [36].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 all four terms vanish. If A or C is empty, the four-term inequality is an equality by the union identities.",
+      "clause": "empty-system",
+      "conclusion": "The empty subsystem entropy is zero. In the nonempty case each index contributes once, so eigenvalues are counted with algebraic multiplicity.",
+      "definitions": "When X is empty, the reduced matrix has an empty subtype of indices. Its entropy is one half times the corresponding empty eigenvalue sum.",
+      "dependencies": "Finset membership determines the reduction index type. The entropy uses Mathlib Hermitian eigenvalues and the standard finite sum on that index type.",
+      "hypotheses": "The reduced covariance is Hermitian after multiplication by i, as for every physical input. The empty reduction is the zero-dimensional case of this property.",
+      "nonvacuity": "For n = 3 and Γ = 0, valid disjoint singletons give nonempty subsystem terms. Setting one of those sets to empty is also a valid input.",
+      "quantifiers": "The convention applies at every allowed order for all ambient systems, including n = 0 and any empty mode set X in a nonempty system.",
+      "scope_and_credit": "This is the empty-mode instance of the covariance spectral sum in Eqs. (27)–(30), using the manuscript’s explicit empty-system convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At α = 0 and α = 1 the branch choices use the support-rank and von Neumann values. All three subsystems may be empty, and ambient modes outside their union are permitted.",
+      "clause": "domain-and-order",
+      "conclusion": "The SSA inequality is asserted for each admissible choice of the input data, including both α endpoints and all finite dimensions.",
+      "definitions": "Each mode consists of two Majorana coordinates. The set variables index modes, and the order parameter is a real number.",
+      "dependencies": "The three disjointness hypotheses support the block decomposition in Eq. (49). Restriction to the union produces the tripartite state, with the same four reductions.",
+      "hypotheses": "The ambient covariance must be physical, and the target requires Disjoint A B, Disjoint A C, and Disjoint B C. There is no requirement of strict mixedness or a positive subsystem size.",
+      "nonvacuity": "A three-mode zero covariance with the three distinct singleton sets and α = 1/2 realizes a physical input with all subsystems nonempty and an interior order.",
+      "quantifiers": "The target universally quantifies the natural mode count, the covariance, three Finsets of modes, and the real order. The order has both inequalities 0 ≤ α and α ≤ 1.",
+      "scope_and_credit": "The closed-interval conjecture is attributed to Camilo, Landi and Eliëns in § IV.B, p. 6 and § V, p. 7. Mixed-state sampling in § IV.B is a reduction in their discussion, while pure cases for the interval follow by complement spectra and subadditivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the known orders zero and one the inequality still has exactly these four terms. It also allows equality and empty subsystems.",
+      "clause": "ssa-direction",
+      "conclusion": "The left side is S(AB)+S(BC) and the right side is S(ABC)+S(B), with ≥ as in nonnegative Rényi conditional mutual information from Eq. (6).",
+      "definitions": "The local S maps a set of modes to the entropy of its principal covariance at the fixed order. The four sets are A∪B, B∪C, A∪B∪C and B in that order.",
+      "dependencies": "The four quantities use the same reducedCovariance, entropy and modeEntropy definitions at the single universally bound order.",
+      "hypotheses": "The three selected mode sets are pairwise disjoint and the covariance is physical, so the four S values refer to compatible reduced Gaussian states.",
+      "nonvacuity": "For the product of three maximally mixed modes the comparison is equality with nonzero entropy terms. The physicality condition also admits correlated covariances.",
+      "quantifiers": "The final comparison lies under all finite-system, covariance, set and order binders and their associated hypotheses.",
+      "scope_and_credit": "This is the positive finite fermionic conjecture of § IV.B and § V. The same target permits submission of a proof of the statement or of its negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ca19ba2d63fd4e03b4b979b01f8606eb3395b8407e821399ce6d098da2418992",
+  "repository": "lean4human/L4H-20261209-182357-F0AF-CamiloLandiEliensFermionicGaussianRenyiSSA",
+  "reviewer_operation": "site-review-3XUylHlyxCP3cddkxPrRH_l7ldFWdNFHPYAwJj_PidE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper locates the closed-interval fermionic conjecture in § IV.B and § V, its CMI direction at Eq. (6), its physical covariance and signed pairs at Eqs. (20)–(24) and its reductions at Eq. (49). The spectral formula and endpoint conventions follow Eqs. (4) and (27)–(30). The clauses account for all of the frozen statement, assumptions and positive Lean target, including finite dimension, pairwise disjoint whole-mode reductions, empty systems, multiplicities, pure modes and the exact four terms.",
+  "source_digest": "1cc9a59a3323efbb2087d6fc96581c242f546f046101ec861a9de7a2f6f80b0f",
+  "target_id": "proposition"
+}
